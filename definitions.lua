@@ -15,7 +15,7 @@ EventBus = {}
 ---@field sourceId integer The source ID of the event (-1 = wildcard subscriber)
 ---@field value integer The current scalar value (int64_t)
 ---@field previousValue integer The previous scalar value
----@field timestamp integer The timestamp in microseconds
+---@field timestamp integer The timestamp in milliseconds
 
 ---@class EventBus.BytesEvent
 ---@field sourceId integer The source ID of the event (-1 = wildcard subscriber)
@@ -23,7 +23,7 @@ EventBus = {}
 ---@field length integer Number of bytes in value array
 ---@field previousValue integer[] Array of previous byte values (1-indexed)
 ---@field previousLength integer Number of bytes in previousValue array
----@field timestamp integer The timestamp in microseconds
+---@field timestamp integer The timestamp in milliseconds
 
 ---@class EventBus.TextEvent
 ---@field sourceId integer The source ID of the event (-1 = wildcard subscriber)
@@ -31,17 +31,17 @@ EventBus = {}
 ---@field length integer Length of the text value
 ---@field previousValue string The previous text value
 ---@field previousLength integer Length of the previous text value
----@field timestamp integer The timestamp in microseconds
+---@field timestamp integer The timestamp in milliseconds
 
 ---@class EventBus.StateEvent
 ---@field sourceId integer The source ID of the event (-1 = wildcard subscriber)
 ---@field value integer The current state value (int64_t)
 ---@field previousValue integer The previous state value
----@field timestamp integer The timestamp in microseconds
+---@field timestamp integer The timestamp in milliseconds
 
 ---@class EventBus.WifiEvent
 ---@field connected boolean Whether WiFi is connected
----@field timestamp integer The timestamp in microseconds
+---@field timestamp integer The timestamp in milliseconds
 
 ---Subscribe to scalar events (analog/digital sensors, int64 values)
 ---@param sourceId integer The source ID to subscribe to (-1 = all sources)
@@ -193,8 +193,8 @@ function Device:start() end
 ---@class Utils
 Utils = {}
 
----Get time since boot in microseconds
----@return integer time_us Time in microseconds since system boot
+---Get time since boot in milliseconds
+---@return integer time_us Time in milliseconds since system boot
 function Utils.getTimeSinceBoot() end
 
 ---Get current time as a structured TimeStruct
